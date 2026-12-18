@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: identity-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/procurement_db
+    username: identity_app
+    password: ${IDENTITY_SERVICE_DATASCHEMA_PASSWORD}
+  
+  # hibernate configurations using jpa 
+  jpa:
+    properties:
+      hibernate:
+        default_schema: identity
+        format_sql: true
+    hibernate:
+      ddl_auto: validate
+
+    show-sql: true
+
+
+
