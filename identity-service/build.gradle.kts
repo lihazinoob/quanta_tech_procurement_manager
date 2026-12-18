@@ -24,6 +24,12 @@ dependencies {
 	testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+	
+	// Flyway starter (Spring Boot 4 needs this for auto-configuration; it also brings in flyway-core)
+	implementation("org.springframework.boot:spring-boot-starter-flyway")
+
+  // Flyway PostgreSQL Support
+  runtimeOnly("org.flywaydb:flyway-database-postgresql")
 }
 
 tasks.withType<Test> {
