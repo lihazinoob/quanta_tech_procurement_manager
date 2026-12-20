@@ -17,6 +17,8 @@ public class Role{
   @Column(name = "self_assignable", nullable = false)
   private boolean selfAssignable;
 
+  protected Role() {} // required by JPA
+
   public Short getID(){
     return id;
   }

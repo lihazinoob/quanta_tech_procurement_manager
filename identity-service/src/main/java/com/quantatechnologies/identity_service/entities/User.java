@@ -62,6 +62,8 @@ public class User {
       inverseJoinColumns = @JoinColumn(name = "role_id"))
   private Set<Role> roles = new HashSet<>();
 
+  protected User() {} // required by JPA
+
   // Constructor function (notice which parameters are defined to create the User Object)
   public User(String email, String fullName) {
     this.email = email;

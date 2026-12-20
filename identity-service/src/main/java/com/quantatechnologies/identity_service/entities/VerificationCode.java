@@ -56,7 +56,7 @@ public class VerificationCode {
   @Column(name = "created_at", nullable = false, updatable = false)
   private Instant createdAt;
 
-  
+  protected VerificationCode() {} // required by JPA
 
   public VerificationCode(UUID userId, VerificationPurpose purpose,
                           String codeHash, Instant expiresAt) {
