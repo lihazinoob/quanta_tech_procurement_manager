@@ -86,4 +86,11 @@ public class User {
   public UserStatus getStatus() { 
     return status; 
   }
+
+  // An unverified user may submit the form again with different details
+  public void updatePendingDetails(String fullName, Role role) {
+    this.fullName = fullName;
+    this.roles.clear();
+    this.roles.add(role);
+  }
 }

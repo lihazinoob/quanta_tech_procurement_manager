@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.quantatechnologies.identity_service.dto.register.RegistrationInitiationRequest;
+import com.quantatechnologies.identity_service.services.RegistrationService;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -17,6 +18,12 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/v1/auth")
 public class RegistrationInitiationController {
+
+  private final RegistrationService registrationService;
+
+  public RegistrationInitiationController(RegistrationService registrationService){
+    this.registrationService = registrationService;
+  }
   
   @PostMapping("/initiate-register")
   public ResponseEntity<?> initiateRegistration(
@@ -31,20 +38,11 @@ public class RegistrationInitiationController {
   ){
 
     // read the ip address using the http connection established between the client and server
-    String ipAddress = httpRequest.getRemoteAddr();
+    // String ipAddress = httpRequest.getRemoteAddr();
 
-    // Now read the incoming request from the API body
-    String fullName = request.fullName();
-    String email = request.email();
-    String userRole = request.role();
+    registrationService.initiateRegistration(request);
 
-
-    System.out.println("Full Name: " + fullName);
-    System.out.println("Email: " + email);
-    System.out.println("Account Type: " + userRole);
-
-    // 202: the request is accepted, but the account is not created yet.
-    // Validation failures never reach this point, GlobalExceptionHandler answers them.
+    
     return ResponseEntity
       .accepted()
       .body(Map.of("message",
