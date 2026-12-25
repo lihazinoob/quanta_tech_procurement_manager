@@ -12,7 +12,7 @@ public record VerificationCodeIssuedEvent(
   UUID eventId,
   String eventType,
   int eventVersion,
-  Instant occuredAt,
+  Instant occurredAt,
   Payload payload
 ) {
   
