@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: notification-service
+
+  rabbitmq:
+    host: localhost
+    port: 5672   # In this port, this service will connect to the rabbitmq server
+    username: ${RABBITMQ_USER}
+    password: ${RABBITMQ_PASSWORD}
+    listener:
+      simple:
+        # do not put a failed message straight back, or it loops forever
+        default-requeue-rejected: false
+
+  mail:
+    host: localhost
+    port: 1025
+
+app:
+  mail: 
+    from: no-reply@procurement.local
