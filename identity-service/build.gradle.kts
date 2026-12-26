@@ -33,6 +33,10 @@ dependencies {
 
 	// jakarta validation
 	implementation("org.springframework.boot:spring-boot-starter-validation")
+
+	// RabbitMQ messaging
+	implementation("org.springframework.boot:spring-boot-starter-rabbitmq")
+	implementation("org.springframework.boot:spring-boot-starter-jackson")
 }
 
 tasks.withType<Test> {

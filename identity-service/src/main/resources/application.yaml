@@ -6,7 +6,14 @@ spring:
     url: jdbc:postgresql://localhost:5432/procurement_db
     username: identity_app
     password: ${IDENTITY_SERVICE_DATASCHEMA_PASSWORD}
-  
+
+  # RabbitMQ connection (same broker that notification-service uses)
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: ${RABBITMQ_USER}
+    password: ${RABBITMQ_PASSWORD}
+
   # hibernate configurations using jpa 
   jpa:
     properties:
