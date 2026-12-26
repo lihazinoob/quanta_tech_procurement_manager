@@ -9,8 +9,14 @@ spring:
     password: ${RABBITMQ_PASSWORD}
     listener:
       simple:
-        # do not put a failed message straight back, or it loops forever
+        # after retries are used up, reject WITHOUT requeue -> goes to the DLQ
         default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-attempts: 4        # 1 first try + 3 retries
+          initial-interval: 1s
+          multiplier: 5          # waits: 1s, 5s, 25s
+          max-interval: 30s
 
   mail:
     host: localhost
