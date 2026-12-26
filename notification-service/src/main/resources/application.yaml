@@ -16,6 +16,24 @@ spring:
     host: localhost
     port: 1025
 
+  datasource:
+    url: jdbc:postgresql://localhost:5432/procurement_db
+    username: notification_app
+    password: ${NOTIFICATION_SERVICE_DATASCHEMA_PASSWORD}
+
+  jpa:
+    properties:
+      hibernate:
+        default_schema: notification
+    hibernate:
+      ddl-auto: validate
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    schemas: notification
+    default-schema: notification
+
 app:
   mail: 
     from: no-reply@procurement.local
