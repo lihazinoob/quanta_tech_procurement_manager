@@ -4,7 +4,6 @@ import java.time.Duration;
 import java.time.Instant;
 
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,7 +13,7 @@ import com.quantatechnologies.identity_service.entities.User;
 import com.quantatechnologies.identity_service.entities.VerificationCode;
 import com.quantatechnologies.identity_service.enums.UserStatus;
 import com.quantatechnologies.identity_service.enums.VerificationPurpose;
-import com.quantatechnologies.identity_service.events.VerificationCodeCreated;
+import com.quantatechnologies.identity_service.messaging.OutboxWriter;
 import com.quantatechnologies.identity_service.repositories.RoleRepository;
 import com.quantatechnologies.identity_service.repositories.UserRepository;
 import com.quantatechnologies.identity_service.repositories.VerificationCodeRepository;
@@ -30,7 +29,7 @@ public class RegistrationService {
   private final VerificationCodeGenerator codeGenerator;
   private final VerificationCodeHasher codeHasher;
   private final Duration codeTtl;
-  private final ApplicationEventPublisher events;
+  private final OutboxWriter outboxWriter;
 
   public RegistrationService(
     RoleRepository roleRepository,
@@ -39,7 +38,7 @@ public class RegistrationService {
     VerificationCodeGenerator codeGenerator,
     VerificationCodeHasher codeHasher,
     @Value("${app.verification.code-ttl}") Duration codeTtl,
-    ApplicationEventPublisher events
+    OutboxWriter outboxWriter
   ){
     this.roleRepository = roleRepository;
     this.userRepository = userRepository;
@@ -47,7 +46,7 @@ public class RegistrationService {
     this.codeGenerator = codeGenerator;
     this.codeHasher = codeHasher;
     this.codeTtl = codeTtl;
-    this.events = events;
+    this.outboxWriter = outboxWriter;
   }
 
   @Transactional
@@ -94,15 +93,14 @@ public class RegistrationService {
       expiresAt
     ));
 
-    // Only an announcement inside the transaction. VerificationCodePublisher
-    // sends it to RabbitMQ after the commit.
-    events.publishEvent(new VerificationCodeCreated(
-      user.getId(),
+    // Write the "send this email" row in the SAME transaction as the user and the code.
+    // Both are saved, or neither is. OutboxRelay publishes the row to RabbitMQ in the background.
+    outboxWriter.enqueueVerificationCodeIssued(
       user.getEmail(),
       user.getFullName(),
       VerificationPurpose.SIGN_UP,
       code,
       expiresAt
-    ));
+    );
   }
 }

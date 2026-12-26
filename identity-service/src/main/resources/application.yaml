@@ -13,6 +13,8 @@ spring:
     port: 5672
     username: ${RABBITMQ_USER}
     password: ${RABBITMQ_PASSWORD}
+    # It ensures that the broker sends a confirmation message to the sender after receiving the message
+    publisher-confirm-type: correlated
 
   # hibernate configurations using jpa 
   jpa:
@@ -38,4 +40,6 @@ app:
     hmac-secret: ${OTP_HMAC_SECRET}
     code-ttl: 10m
 
+  outbox:
+    poll-interval-ms: 1000
 
